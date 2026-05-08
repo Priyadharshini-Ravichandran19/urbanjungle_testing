@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+    }
+
+    img {
+      border-radius: 50%;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: red;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Dashboard</h2>
+  <img id="pic" width="80">
+  <h3 id="name"></h3>
+  <p id="email"></p>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    document.getElementById("name").innerText = "Loading...";
+fetch("/profile")
+  .then(res => {
+    if (!res.ok) {
+      window.location.href = "/";
+      return;
+    }
+    return res.json();
+  })
+ .then(user => {
+  document.getElementById("name").innerText = user.name || "No Name";
+  document.getElementById("email").innerText = user.email || "No Email";
+
+  if (user.picture) {
+    document.getElementById("pic").src = user.picture;
+  } else {
+    document.getElementById("pic").src = "https://via.placeholder.com/80";
+  }
+});
+
+function logout() {
+  window.location.href = "/logout";
+}
+</script>
+
+</body>
+</html>
